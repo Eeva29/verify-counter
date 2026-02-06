@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name         AvistaZ Approved System (SYNC)
+// @name         AvistaZ Approved System
 // @namespace    avistaz-approved
 // @version      06-02-2026
 // @match        https://avistaz.to/*
@@ -13,7 +13,7 @@
 
 // CONFIG
 
-const API_URL = "https://195.154.94.231:23000/approved";
+const API_URL = "https://justin-bibliographic-induced-eagles.trycloudflare.com/approved";
 const API_KEY = "orangaringireng";
 
 // STORAGE
@@ -161,7 +161,7 @@ document.addEventListener('click', async function(e){
     let count = getApproved();
     const newCount = count + 1;
 
-    // push ke server
+    // PUSH KE SERVER DULU
     const success = await pushApproved(newCount);
 
     if(success){
@@ -179,7 +179,7 @@ document.addEventListener('click', async function(e){
 
 });
 
-// TOAST
+// toast
 
 function showToast(text){
 
@@ -207,13 +207,14 @@ function showToast(text){
     setTimeout(()=> toast.remove(),2600);
 }
 
-// INIT (ANTI RACE CONDITION)
+
+// INIT ANTI RACE CONDITION
 
 (async function init(){
 
     await syncApproved();
 
-    // tracker suka dynamic, retry dikit ga ngaruh
+    // tracker suka dynamic → retry dikit
     setTimeout(injectProfile,1200);
     setTimeout(injectStaffBar,1200);
 
